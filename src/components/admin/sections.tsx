@@ -1,14 +1,17 @@
 import {
   Copy,
   ExternalLink,
+  Inbox,
+  Mail,
+  Phone,
+  RotateCcw,
   Trash2,
+  Trophy,
   Upload,
   Users,
-  Trophy,
-  Inbox,
-  Clock3,
-  RotateCcw,
+  X,
 } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { useContent, uid } from "@/lib/content/store";
 import type {
@@ -486,13 +489,25 @@ export function GalleryManager() {
   );
 }
 
+function previewMessage(message: string, max = 72) {
+  const clean = message.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return `${clean.slice(0, max).trimEnd()}...`;
+}
+
+function contactValue(e: Enquiry) {
+  return e.email || e.phone || "No contact provided";
+}
+
 export function EnquiryManager() {
   const { content, update } = useContent();
-  const setStatus = (id: string, status: Enquiry["status"]) =>
-    update((s) => ({
-      ...s,
-      enquiries: s.enquiries.map((e) => (e.id === id ? { ...e, status } : e)),
-    }));
+  const [selected, setSelected] = useState<Enquiry | null>(null);
+
+  const remove = (id: string) => {
+    update((s) => ({ ...s, enquiries: s.enquiries.filter((x) => x.id !== id) }));
+    setSelected((current) => (current?.id === id ? null : current));
+  };
+
   if (content.enquiries.length === 0)
     return (
       <div className="rounded-xl border border-dashed border-border bg-card py-16 text-center text-muted-foreground">
@@ -509,47 +524,143 @@ export function EnquiryManager() {
         </a>
       </div>
     );
+
   return (
-    <div className="space-y-3">
-      {content.enquiries.map((e) => (
-        <article key={e.id} className="rounded-xl border border-border bg-card p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="font-semibold">{e.name}</p>
-              <p className="text-xs text-muted-foreground">
-                {[e.phone, e.email].filter(Boolean).join(" · ")}
-                {e.phone || e.email ? " · " : ""}
-                {new Date(e.createdAt).toLocaleString()}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <StatusBadge status={e.status} />
-              <FieldRow label="">
-                <select
-                  value={e.status}
-                  onChange={(x) => setStatus(e.id, x.target.value as Enquiry["status"])}
-                  aria-label="Change status"
-                  className="rounded-lg border border-input bg-background px-2 py-1 text-xs"
+    <div className="space-y-4">
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-left text-sm">
+            <thead className="bg-surface text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Contact</th>
+                <th className="px-4 py-3 font-semibold">Message</th>
+                <th className="px-4 py-3 font-semibold">Received</th>
+                <th className="px-4 py-3 font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {content.enquiries.map((e) => (
+                <tr
+                  key={e.id}
+                  className="cursor-pointer border-t border-border align-top transition hover:bg-surface/60"
+                  onClick={() => setSelected(e)}
                 >
-                  <option value="new">New</option>
-                  <option value="contacted">Contacted</option>
-                  <option value="closed">Closed</option>
-                </select>
-              </FieldRow>
+                  <td className="px-4 py-4">
+                    <p className="font-semibold text-foreground">{contactValue(e)}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {e.name || "Unknown sender"}
+                    </p>
+                  </td>
+                  <td className="px-4 py-4">
+                    <div className="max-w-md rounded-lg bg-surface px-3 py-2 text-sm text-foreground">
+                      {previewMessage(e.message)}
+                    </div>
+                  </td>
+                  <td className="px-4 py-4 whitespace-nowrap text-muted-foreground">
+                    {new Date(e.createdAt).toLocaleString()}
+                  </td>
+                  <td className="px-4 py-4">
+                    <button
+                      aria-label="Delete enquiry"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        remove(e.id);
+                      }}
+                      className="rounded-md p-2 text-destructive transition hover:bg-destructive/10"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {selected ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            className="w-full max-w-2xl rounded-2xl border border-border bg-card p-6 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Enquiry details"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="eyebrow">Enquiry</p>
+                <h3 className="mt-2 font-display text-2xl font-extrabold">
+                  {selected.name || "Unknown sender"}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Received {new Date(selected.createdAt).toLocaleString()}
+                </p>
+              </div>
               <button
-                aria-label="Delete enquiry"
-                onClick={() =>
-                  update((s) => ({ ...s, enquiries: s.enquiries.filter((x) => x.id !== e.id) }))
-                }
-                className="rounded p-2 text-destructive hover:bg-surface"
+                aria-label="Close enquiry details"
+                onClick={() => setSelected(null)}
+                className="rounded-md p-2 text-muted-foreground transition hover:bg-surface hover:text-foreground"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              <div className="rounded-xl bg-surface p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Message
+                </p>
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
+                  {selected.message}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Contact details
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {selected.email ? (
+                    <a
+                      href={`mailto:${selected.email}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition hover:border-brand hover:text-brand"
+                    >
+                      <Mail className="h-4 w-4" />
+                      {selected.email}
+                    </a>
+                  ) : null}
+                  {selected.phone ? (
+                    <a
+                      href={`tel:${selected.phone.replace(/\s+/g, "")}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition hover:border-brand hover:text-brand"
+                    >
+                      <Phone className="h-4 w-4" />
+                      {selected.phone}
+                    </a>
+                  ) : null}
+                  {!selected.email && !selected.phone ? (
+                    <p className="text-sm text-muted-foreground">No contact details provided.</p>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                onClick={() => remove(selected.id)}
+                className="inline-flex items-center gap-2 rounded-full border border-destructive/30 px-4 py-2 text-sm font-semibold text-destructive transition hover:bg-destructive/10"
               >
                 <Trash2 className="h-4 w-4" />
+                Delete enquiry
               </button>
             </div>
           </div>
-          <p className="mt-3 text-sm">{e.message}</p>
-        </article>
-      ))}
+        </div>
+      ) : null}
     </div>
   );
 }
