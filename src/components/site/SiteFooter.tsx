@@ -90,6 +90,7 @@ export function SiteFooter() {
         <div className="container-x flex flex-col justify-between gap-2 py-6 text-xs opacity-50 sm:flex-row">
           <span>© {new Date().getFullYear()} V2 Classes, Hisar. All rights reserved.</span>
           <span>Est. 2000 · Sector 13, Hisar, Haryana</span>
+          <span>Made by Gauransh Aggarwal</span>
         </div>
       </div>
     </footer>
