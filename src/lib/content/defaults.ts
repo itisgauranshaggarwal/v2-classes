@@ -15,9 +15,44 @@ export const defaultContent: ContentState = {
       quote: PLACEHOLDER("Varun Sir's quote — add it from the admin dashboard"),
       quoteAuthor: "Varun Sir, Founder",
       intro:
-        "Since 2000, V2 Classes in Sector 13, Hisar has helped students build strong concepts in mathematics and science. Focused guidance, regular testing and a disciplined classroom.",
+        "Since 2000, V2 Classes in Sector 13, Hisar has helped students build strong concepts in mathematics. Focused guidance, regular testing and a disciplined classroom.",
       heroPhoto: portrait.url,
       heroLabel: "Founder & Educator",
+      heroBackground: "",
+      statsTitle: "Real Numbers",
+      stats: [
+        { id: "st1", label: "Years of experience", value: 26, suffix: "+" },
+        { id: "st2", label: "Students mentored", value: 5000, suffix: "+" },
+        { id: "st3", label: "Top scorers", value: 250, suffix: "+" },
+        { id: "st4", label: "Weekly tests", value: 12, suffix: "" },
+      ],
+      testimonialsTitle: "What Our Students & Parents Say",
+      testimonials: [
+        {
+          id: "tm1",
+          name: PLACEHOLDER("Student or parent name"),
+          role: PLACEHOLDER("Class · relation"),
+          quote: PLACEHOLDER("Add a review from a student or parent"),
+        },
+        {
+          id: "tm2",
+          name: PLACEHOLDER("Student or parent name"),
+          role: PLACEHOLDER("Class · relation"),
+          quote: PLACEHOLDER("Add a review from a student or parent"),
+        },
+        {
+          id: "tm3",
+          name: PLACEHOLDER("Student or parent name"),
+          role: PLACEHOLDER("Class · relation"),
+          quote: PLACEHOLDER("Add a review from a student or parent"),
+        },
+      ],
+      momentsTitle: "Moments with Sir",
+      moments: [],
+      institutesTitle: "Our Students Are Studying In",
+      institutes: [],
+      contactTitle: "Contact Now",
+      contactBlurb: "Tell us what you are preparing for — we reply within one working day.",
     },
     about: {
       heading: "A Legacy of Learning. A Future of Possibilities.",
@@ -33,6 +68,55 @@ export const defaultContent: ContentState = {
         { title: "Concepts first", body: PLACEHOLDER("Describe this value") },
         { title: "Regular evaluation", body: PLACEHOLDER("Describe this value") },
         { title: "Discipline", body: PLACEHOLDER("Describe this value") },
+      ],
+      varun: {
+        eyebrow: "Meet the founder",
+        heading: "Varun Sir",
+        intro: PLACEHOLDER("A short introduction about Varun Sir — to be provided"),
+        photo: "",
+        cutout: false,
+        qualifications: PLACEHOLDER("Qualification — one per line"),
+        badges: PLACEHOLDER("Teaching experience badge — one per line"),
+        accordions: [
+          {
+            id: "ac1",
+            title: "Why V2 Classes",
+            body: PLACEHOLDER("What makes V2 Classes different — to be provided"),
+          },
+          {
+            id: "ac2",
+            title: "Our Teaching Methodology (Input)",
+            body: PLACEHOLDER("How concepts are taught in class — to be provided"),
+          },
+          {
+            id: "ac3",
+            title: "Student Results & Transformation (Output)",
+            body: PLACEHOLDER("How students improve and what they achieve — to be provided"),
+          },
+        ],
+      },
+      faqTitle: "Frequently Asked Questions",
+      faq: [
+        {
+          id: "fq1",
+          question: "What are the batch timings?",
+          answer: PLACEHOLDER("Batch timings — to be provided"),
+        },
+        {
+          id: "fq2",
+          question: "Are classes held online or offline?",
+          answer: PLACEHOLDER("Class modes (online / offline / hybrid) — to be provided"),
+        },
+        {
+          id: "fq3",
+          question: "How do I take admission?",
+          answer: PLACEHOLDER("Admission process — to be provided"),
+        },
+        {
+          id: "fq4",
+          question: "Do you run a test series?",
+          answer: PLACEHOLDER("Test series details — to be provided"),
+        },
       ],
     },
     walkthrough: {
@@ -54,7 +138,8 @@ export const defaultContent: ContentState = {
     settings: {
       siteName: "V2 Classes",
       tagline: "Building Concepts. Shaping Futures.",
-      footerText: "An educational institute in Sector 13, Hisar, guiding students since 2000.",
+      footerBlurb:
+        "Mathematics is not memorised, it is understood. Every problem solved sharpensthe mind a little more — and every student who leaves V2 Classes carries that clarity a little further.",
       marqueeSpeed: 60,
     },
   },

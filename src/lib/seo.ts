@@ -11,7 +11,7 @@ export const siteUrl = (import.meta.env["VITE_SITE_URL"]?.trim() || FALLBACK_SIT
 export const siteName = "V2 Classes";
 export const siteTagline = "Building Concepts. Shaping Futures.";
 export const siteDescription =
-  "V2 Classes is an educational institute in Sector 13, Hisar, Haryana, guiding students in mathematics and science since 2000.";
+  "V2 Classes is a mathematics coaching institute in Sector 13, Hisar, Haryana, guiding students since 2000.";
 export const siteLocale = "en_IN";
 
 export const contactInfo = {

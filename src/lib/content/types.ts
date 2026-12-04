@@ -50,6 +50,50 @@ export interface MediaItem {
   addedAt: string;
 }
 
+/** "Real Numbers" impact bar item. */
+export type Stat = {
+  id: string;
+  label: string;
+  value: number;
+  suffix: string;
+};
+
+/** Review shown in the homepage testimonials section. */
+export type Testimonial = {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+};
+
+/** Candid photo for the "Moments with Sir" slideshow. */
+export type Moment = {
+  id: string;
+  url: string;
+  caption: string;
+};
+
+/** College/institute thumbnail for "Our Students Are Studying In". */
+export type Institute = {
+  id: string;
+  name: string;
+  logo: string;
+};
+
+/** FAQ entry (About page). */
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
+/** Expandable "Why V2" accordion row. */
+export type AccordionItem = {
+  id: string;
+  title: string;
+  body: string;
+};
+
 export interface SiteContent {
   home: {
     eyebrow: string;
@@ -59,6 +103,17 @@ export interface SiteContent {
     intro: string;
     heroPhoto: string;
     heroLabel: string;
+    heroBackground: string;
+    statsTitle: string;
+    stats: Stat[];
+    testimonialsTitle: string;
+    testimonials: Testimonial[];
+    momentsTitle: string;
+    moments: Moment[];
+    institutesTitle: string;
+    institutes: Institute[];
+    contactTitle: string;
+    contactBlurb: string;
   };
   about: {
     heading: string;
@@ -70,6 +125,18 @@ export interface SiteContent {
     beginnings: string;
     growth: string;
     values: { title: string; body: string }[];
+    varun: {
+      eyebrow: string;
+      heading: string;
+      intro: string;
+      photo: string;
+      cutout: boolean;
+      qualifications: string;
+      badges: string;
+      accordions: AccordionItem[];
+    };
+    faqTitle: string;
+    faq: FaqItem[];
   };
   walkthrough: {
     title: string;
@@ -86,7 +153,7 @@ export interface SiteContent {
     hours: string;
   };
   social: { instagram: string; facebook: string; youtube: string };
-  settings: { siteName: string; tagline: string; footerText: string; marqueeSpeed: number };
+  settings: { siteName: string; tagline: string; footerBlurb: string; marqueeSpeed: number };
 }
 
 export interface ContentState {

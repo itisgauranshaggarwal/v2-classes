@@ -26,13 +26,6 @@ const coursesSchema = [
     description: "Mathematics coaching and concept-building at V2 Classes in Hisar.",
     provider: { "@id": `${siteUrl}/#organization` },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: "Science Coaching",
-    description: "Science coaching and academic guidance at V2 Classes in Hisar.",
-    provider: { "@id": `${siteUrl}/#organization` },
-  },
 ];
 
 export const Route = createFileRoute("/alumni")({

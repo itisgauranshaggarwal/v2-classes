@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { UserRound } from "lucide-react";
 import { useContent } from "@/lib/content/store";
 import { Editable } from "@/components/site/Editable";
+import { FaqList } from "@/components/site/FaqList";
 import { PageHero } from "@/components/site/PageHero";
+import { Reveal } from "@/components/site/Reveal";
 /* classroom placeholder photos removed — Gallery section now showcases photos */
 import {
   absoluteUrl,
@@ -17,7 +19,7 @@ import {
 
 const title = "About V2 Classes Hisar | Faculty & Institute Story";
 const description =
-  "Learn about V2 Classes, a coaching institute in Sector 13, Hisar founded in 2000. Meet Varun Sir and the faculty guiding students in mathematics and science.";
+  "Learn about V2 Classes, a mathematics coaching institute in Sector 13, Hisar founded in 2000. Meet Varun Sir and the faculty guiding students to stronger concepts.";
 
 const facultySchema = [
   {
@@ -107,44 +109,55 @@ function About() {
         </div>
       </article>
 
-      <section aria-labelledby="fac" className="container-x mt-28">
-        <p className="eyebrow">Faculty</p>
-        <h2 id="fac" className="display-lg mt-4">
-          The people behind V2.
-        </h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {faculty.map((f) => (
-            <article key={f.id} className="card-elegant overflow-hidden">
-              <div className="aspect-[4/5] bg-surface">
-                {f.photo ? (
-                  <img
-                    src={f.photo}
-                    alt={f.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="grid h-full place-items-center">
-                    <div className="text-center">
-                      <UserRound className="mx-auto h-10 w-10 text-muted-foreground" />
-                      <span className="placeholder-tag mt-3">Photo to be added</span>
-                    </div>
+      <section aria-labelledby="fac" className="bg-band-cool py-20 md:py-28">
+        <div className="container-x">
+          <Reveal>
+            <p className="eyebrow">Faculty</p>
+            <h2 id="fac" className="display-lg mt-4">
+              The people behind V2.
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {faculty.map((f) => (
+              <Reveal key={f.id} variant="scale">
+                <article className="card-elegant h-full overflow-hidden">
+                  <div className="aspect-[4/5] bg-surface">
+                    {f.photo ? (
+                      <img
+                        src={f.photo}
+                        alt={f.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="grid h-full place-items-center">
+                        <div className="text-center">
+                          <UserRound className="mx-auto h-10 w-10 text-muted-foreground" />
+                          <span className="placeholder-tag mt-3">Photo to be added</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <div className="p-6">
-                <p className="eyebrow">{f.role}</p>
-                <h3 className="mt-2 text-2xl font-extrabold">{f.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-muted-foreground">{f.focus}</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{f.shortBio}</p>
-                <p className="mt-3 text-sm">
-                  <Editable text={f.longBio} />
-                </p>
-              </div>
-            </article>
-          ))}
+                  <div className="p-6">
+                    <p className="eyebrow">{f.role}</p>
+                    <h3 className="mt-2 text-2xl font-extrabold">{f.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-muted-foreground">{f.focus}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                      {f.shortBio}
+                    </p>
+                    <p className="mt-3 text-sm">
+                      <Editable text={f.longBio} />
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* Frequently asked questions */}
+      <FaqList />
     </>
   );
 }
