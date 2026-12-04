@@ -49,7 +49,7 @@ const SECTIONS = [
     id: "home",
     label: "Homepage",
     Icon: Home,
-    desc: "Hero, Meet Varun Sir, stats, testimonials, moments, institutes & contact.",
+    desc: "Hero heading, quote, introduction and portrait.",
   },
   {
     id: "faculty",
@@ -67,13 +67,13 @@ const SECTIONS = [
     id: "about",
     label: "About Us",
     Icon: BookOpen,
-    desc: "Story paragraphs, Meet Varun Sir block and the FAQ.",
+    desc: "Story paragraphs shown on the About Us page.",
   },
   {
     id: "walkthrough",
     label: "Walkthrough",
     Icon: Film,
-    desc: "Institute video and poster for the standard HTML5 player.",
+    desc: "Institute video and poster image.",
   },
   {
     id: "contact",
@@ -89,12 +89,7 @@ const SECTIONS = [
     desc: "Manage photos shown in the public gallery.",
   },
   { id: "enquiries", label: "Enquiries", Icon: Inbox, desc: "Messages from the contact form." },
-  {
-    id: "settings",
-    label: "Settings",
-    Icon: Cog,
-    desc: "Site name, tagline, footer paragraph and marquee speed.",
-  },
+  { id: "settings", label: "Settings", Icon: Cog, desc: "Site-wide settings." },
 ] as const;
 type SectionId = (typeof SECTIONS)[number]["id"];
 

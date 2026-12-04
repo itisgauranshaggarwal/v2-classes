@@ -21,16 +21,9 @@ import type {
   ContentState,
   SiteContent,
   Enquiry,
-  Stat,
-  Testimonial,
-  Moment,
-  Institute,
-  FaqItem,
-  AccordionItem,
 } from "@/lib/content/types";
 
 import { CollectionManager } from "./CollectionManager";
-import { ListEditor } from "./ListEditor";
 import { ObjectEditor } from "./ObjectEditor";
 import { StatusBadge, STATUS_OPTIONS, Toggle, FieldRow, type FieldSpec } from "./fields";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
@@ -98,10 +91,6 @@ export function Overview({ go }: { go: (s: string) => void }) {
         <h3 className="font-bold">Content checklist</h3>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           <li>• Replace sample alumni entries with real achievements.</li>
-          <li>• Replace the sample "Real Numbers" stats with real figures.</li>
-          <li>• Add testimonials from students and parents.</li>
-          <li>• Answer the FAQ and the "Why V2" accordions for Varun Sir.</li>
-          <li>• Add institutes to "Our Students Are Studying In".</li>
           <li>• Add Varun Sir's quote and the About Us story paragraphs.</li>
           <li>• Add photos for Sunny Sir and Vikas Sir.</li>
           <li>• Upload the real walkthrough video.</li>
@@ -125,105 +114,15 @@ export function HomeEditor() {
     },
     { key: "quoteAuthor", label: "Quote attribution" },
     { key: "heroLabel", label: "Designation label" },
-    { key: "intro", label: "Hero subheadline", type: "textarea" },
-    {
-      key: "heroBackground",
-      label: "Hero background photo",
-      type: "image",
-      hint: "Leave empty to use the newest gallery photo.",
-    },
-    {
-      key: "heroPhoto",
-      label: "Varun Sir portrait",
-      type: "image",
-      hint: "Used by the 'Meet Varun Sir' arch frame.",
-    },
-    { key: "statsTitle", label: "'Real Numbers' heading" },
-    { key: "testimonialsTitle", label: "Testimonials heading" },
-    { key: "momentsTitle", label: "'Moments with Sir' heading" },
-    { key: "institutesTitle", label: "'Studying In' heading" },
-    { key: "contactTitle", label: "'Contact Now' heading" },
-    { key: "contactBlurb", label: "'Contact Now' intro", type: "textarea" },
+    { key: "intro", label: "Introduction", type: "textarea" },
+    { key: "heroPhoto", label: "Hero portrait", type: "image" },
   ];
-
-  return (
-    <div className="space-y-6">
-      <ObjectEditor value={v} fields={fields} onSave={set} />
-
-      <ListEditor<Stat>
-        title="Real Numbers stat"
-        description="Count-up figures in the homepage impact bar."
-        items={v.stats}
-        onChange={(stats) => set({ ...v, stats })}
-        create={() => ({ id: uid(), label: "", value: 0, suffix: "" })}
-        addLabel="Add stat"
-        emptyText="No stats yet — the impact bar stays hidden."
-        fields={[
-          { key: "label", label: "Label", hint: "e.g. Years of experience" },
-          { key: "value", label: "Value", type: "number" },
-          { key: "suffix", label: "Suffix", hint: "e.g. + or %" },
-        ]}
-      />
-
-      <ListEditor<Testimonial>
-        title="Testimonial"
-        description="Cards in the 'What Our Students & Parents Say' rail."
-        items={v.testimonials}
-        onChange={(testimonials) => set({ ...v, testimonials })}
-        create={() => ({
-          id: uid(),
-          name: "[Student or parent name]",
-          role: "[Class · relation]",
-          quote: "[Add a review from a student or parent]",
-        })}
-        addLabel="Add review"
-        emptyText="No reviews yet — the section stays hidden."
-        fields={[
-          { key: "name", label: "Name" },
-          { key: "role", label: "Role / relation", hint: "e.g. Class XII · Parent" },
-          { key: "quote", label: "Review", type: "textarea", wide: true },
-        ]}
-      />
-
-      <ListEditor<Moment>
-        title="Moment photo"
-        description="Auto-advancing 'Moments with Sir' slideshow."
-        items={v.moments}
-        onChange={(moments) => set({ ...v, moments })}
-        create={() => ({ id: uid(), url: "", caption: "" })}
-        addLabel="Add photo"
-        emptyText="No dedicated photos yet — the newest gallery photos are shown instead."
-        fields={[
-          { key: "url", label: "Photo", type: "image" },
-          { key: "caption", label: "Caption (optional)", hint: "Leave empty for no caption." },
-        ]}
-      />
-
-      <ListEditor<Institute>
-        title="Institute"
-        description="Tiles in the 'Our Students Are Studying In' strip."
-        items={v.institutes}
-        onChange={(institutes) => set({ ...v, institutes })}
-        create={() => ({ id: uid(), name: "", logo: "" })}
-        addLabel="Add institute"
-        emptyText="No institutes yet — the strip stays hidden."
-        fields={[
-          { key: "name", label: "Institute name" },
-          {
-            key: "logo",
-            label: "Logo (optional)",
-            type: "image",
-            hint: "Empty shows the first letter.",
-          },
-        ]}
-      />
-    </div>
-  );
+  return <ObjectEditor value={v} fields={fields} onSave={set} />;
 }
 
 export function AboutEditor() {
   const [v, set] = useSite("about");
-  const { values, varun, faq, ...rest } = v;
+  const { values, ...rest } = v;
   const fields: FieldSpec<typeof rest>[] = [
     { key: "heading", label: "Heading", wide: true },
     { key: "founded", label: "Founding year" },
@@ -232,97 +131,10 @@ export function AboutEditor() {
     { key: "founderJourney", label: "Varun Sir's journey", type: "textarea" },
     { key: "beginnings", label: "How V2 Classes began", type: "textarea" },
     { key: "growth", label: "Growth & development", type: "textarea" },
-    { key: "faqTitle", label: "FAQ heading" },
   ];
-  const varunFields: FieldSpec<typeof varun>[] = [
-    { key: "eyebrow", label: "Eyebrow" },
-    { key: "heading", label: "Name" },
-    { key: "intro", label: "Introduction", type: "textarea", wide: true },
-    {
-      key: "photo",
-      label: "Photo (optional)",
-      type: "image",
-      hint: "Empty uses the homepage portrait. For the head popping out of the arch, upload a background-removed PNG and enable the cutout option.",
-    },
-    { key: "cutout", label: "Photo is a background-removed cutout", type: "toggle" },
-    {
-      key: "qualifications",
-      label: "Qualifications (one per line)",
-      type: "textarea",
-      wide: true,
-    },
-    {
-      key: "badges",
-      label: "Experience badges (one per line)",
-      type: "textarea",
-      hint: "The first badge is pinned to the photo frame.",
-      wide: true,
-    },
-  ];
-
   return (
-    <div className="space-y-8">
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-bold">Page copy</h3>
-          <p className="text-sm text-muted-foreground">
-            Story sections, page header and the FAQ heading.
-          </p>
-        </div>
-        <ObjectEditor
-          value={rest}
-          fields={fields}
-          onSave={(r) => set({ ...r, values, varun, faq })}
-        />
-      </div>
-
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-bold">Meet Varun Sir (homepage)</h3>
-          <p className="text-sm text-muted-foreground">
-            Photo, credentials and the "Why V2" accordions shown under the hero.
-          </p>
-        </div>
-        <ObjectEditor
-          value={varun}
-          fields={varunFields}
-          onSave={(next) => set({ ...v, varun: next })}
-        />
-        <ListEditor<AccordionItem>
-          title="Accordion"
-          description="Why V2 Classes · Our Teaching Methodology · Student Results."
-          items={varun.accordions}
-          onChange={(accordions) => set({ ...v, varun: { ...varun, accordions } })}
-          create={() => ({ id: uid(), title: "", body: "" })}
-          addLabel="Add accordion"
-          emptyText="No accordions yet — the block stays hidden."
-          fields={[
-            { key: "title", label: "Title", wide: true },
-            { key: "body", label: "Body", type: "textarea", wide: true },
-          ]}
-        />
-      </div>
-
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-bold">FAQ (About page)</h3>
-          <p className="text-sm text-muted-foreground">
-            Batch timings, class modes, admissions, test series — anything you want answered.
-          </p>
-        </div>
-        <ListEditor<FaqItem>
-          title="FAQ"
-          items={v.faq}
-          onChange={(nextFaq) => set({ ...v, faq: nextFaq })}
-          create={() => ({ id: uid(), question: "", answer: "" })}
-          addLabel="Add question"
-          emptyText="No questions yet — the FAQ section stays hidden."
-          fields={[
-            { key: "question", label: "Question", wide: true },
-            { key: "answer", label: "Answer", type: "textarea", wide: true },
-          ]}
-        />
-      </div>
+    <div className="space-y-6">
+      <ObjectEditor value={rest} fields={fields} onSave={(r) => set({ ...r, values })} />
     </div>
   );
 }
@@ -498,7 +310,7 @@ export function WalkthroughEditor() {
             key: "videoUrl",
             label: "Video URL (MP4)",
             type: "url",
-            hint: "Plays in a standard responsive HTML5 player with normal controls.",
+            hint: "Short, high-keyframe MP4s scrub most smoothly.",
           },
           { key: "caption", label: "Caption", type: "textarea" },
           { key: "poster", label: "Poster / fallback image", type: "image" },
@@ -568,17 +380,12 @@ export function SettingsEditor() {
         fields={[
           { key: "siteName", label: "Site name" },
           { key: "tagline", label: "Tagline" },
-          {
-            key: "footerBlurb",
-            label: "Footer paragraph",
-            type: "textarea",
-            hint: "Motivational paragraph about maths and learning, shown in the footer.",
-          },
+          { key: "footerText", label: "Footer description", type: "textarea" },
           {
             key: "marqueeSpeed",
             label: "Alumni marquee duration (seconds)",
             type: "number",
-            hint: "Base duration at desktop width; narrow screens automatically run slower.",
+            hint: "Higher = slower.",
           },
         ]}
       />

@@ -19,23 +19,7 @@ import { hasSupabaseEnv } from "@/lib/supabase/env";
  * - Otherwise: falls back to local defaults/localStorage demo mode for local development.
  * Consumers use `useContent()` unchanged.
  */
-const KEY = "v2-content-v3";
-
-/** Merge stored site content over defaults section-by-section so newly added
- *  nested keys (stats, faq, varun, …) never disappear on older saved data. */
-function mergeSite(base: SiteContent, saved?: Partial<SiteContent>): SiteContent {
-  const s = (saved ?? {}) as Partial<SiteContent>;
-  return {
-    ...base,
-    ...s,
-    home: { ...base.home, ...(s.home ?? {}) },
-    about: { ...base.about, ...(s.about ?? {}) },
-    walkthrough: { ...base.walkthrough, ...(s.walkthrough ?? {}) },
-    contact: { ...base.contact, ...(s.contact ?? {}) },
-    social: { ...base.social, ...(s.social ?? {}) },
-    settings: { ...base.settings, ...(s.settings ?? {}) },
-  };
-}
+const KEY = "v2-content-v2";
 
 function loadLocal(): ContentState {
   try {
@@ -45,7 +29,7 @@ function loadLocal(): ContentState {
     return {
       ...defaultContent,
       ...parsed,
-      site: mergeSite(defaultContent.site, parsed.site),
+      site: { ...defaultContent.site, ...(parsed.site ?? {}) },
     };
   } catch {
     return defaultContent;

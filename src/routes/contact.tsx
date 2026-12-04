@@ -20,7 +20,7 @@ import {
 
 const title = "Contact V2 Classes Hisar | Address, Phone & Enquiry";
 const description =
-  "Contact V2 Classes in Sector 13, Hisar. Call, WhatsApp, visit the institute, or send an enquiry for mathematics coaching.";
+  "Contact V2 Classes in Sector 13, Hisar. Call, WhatsApp, visit the institute, or send an enquiry for maths and science coaching.";
 
 const contactSchema = {
   "@context": "https://schema.org",
@@ -102,12 +102,6 @@ function Contact() {
         errs[k] ??= issue.message;
       }
       setErrors(errs);
-      return;
-    }
-    // The shared schema allows an empty name (the homepage form has no name
-    // field); this form still asks for one, so keep requiring it here.
-    if (form.name.trim().length < 2) {
-      setErrors({ name: "Please enter your name" });
       return;
     }
     setErrors({});

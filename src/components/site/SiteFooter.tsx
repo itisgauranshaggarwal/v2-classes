@@ -4,47 +4,25 @@ import { useContent } from "@/lib/content/store";
 import { Logo } from "./Logo";
 import { Editable } from "./Editable";
 
-const QUICK_LINKS = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/alumni", label: "Alumni" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/contact", label: "Contact Us" },
-] as const;
-
-/** Fully admin-editable footer: blurb, quick links, contact info, copyright, credit. */
 export function SiteFooter() {
   const { content } = useContent();
   const { contact, social, settings } = content.site;
-  const year = new Date().getFullYear();
-
   const socials = [
     { href: social.instagram, label: "Instagram", Icon: Instagram },
     { href: social.facebook, label: "Facebook", Icon: Facebook },
     { href: social.youtube, label: "YouTube", Icon: Youtube },
   ].filter((s) => s.href);
-
   return (
     <footer className="mt-32 bg-ink text-primary-foreground">
-      <div className="container-x grid gap-12 py-20 md:grid-cols-[1.5fr_1fr_1.2fr]">
-        {/* Brand + motivational paragraph */}
-        <div className="max-w-md">
+      <div className="container-x grid gap-12 py-20 md:grid-cols-[1.4fr_1fr_1.2fr]">
+        <div className="max-w-sm">
           <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[3px] bg-primary-foreground">
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary-foreground">
               <Logo className="h-8 w-8" />
             </span>
-            <div className="min-w-0">
-              <p className="font-display text-lg font-extrabold leading-none">
-                {settings.siteName}
-              </p>
-              <p className="mt-1.5 truncate text-[11px] opacity-55">{settings.tagline}</p>
-            </div>
+            <span className="sr-only">{settings.siteName}</span>
           </div>
-
-          <p className="mt-6 text-sm leading-relaxed opacity-75">
-            <Editable text={settings.footerBlurb} />
-          </p>
-
+          <p className="mt-6 text-sm leading-relaxed opacity-70">{settings.footerText}</p>
           {socials.length > 0 ? (
             <div className="mt-6 flex gap-2">
               {socials.map(({ href, label, Icon }) => (
@@ -62,73 +40,57 @@ export function SiteFooter() {
             </div>
           ) : null}
         </div>
-
-        {/* Quick links */}
         <nav aria-label="Footer" className="flex flex-col gap-3 text-sm">
           <span className="eyebrow !text-primary-foreground/50">Explore</span>
-          {QUICK_LINKS.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="w-fit opacity-80 transition hover:opacity-100"
-            >
-              {link.label}
-            </Link>
-          ))}
+          <Link to="/" className="opacity-80 hover:opacity-100">
+            Home
+          </Link>
+          <Link to="/about" className="opacity-80 hover:opacity-100">
+            About Us
+          </Link>
+          <Link to="/alumni" className="opacity-80 hover:opacity-100">
+            Alumni
+          </Link>
+          <Link to="/gallery" className="opacity-80 hover:opacity-100">
+            Gallery
+          </Link>
+          <Link to="/contact" className="opacity-80 hover:opacity-100">
+            Contact Us
+          </Link>
         </nav>
-
-        {/* Contact info */}
         <div className="flex flex-col gap-4 text-sm">
-          <span className="eyebrow !text-primary-foreground/50">Visit &amp; Call</span>
-          {contact.address ? (
-            <p className="flex gap-3 opacity-80">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              {contact.address}
-            </p>
-          ) : null}
-          {contact.phone ? (
-            <a
-              href={`tel:${contact.phone.replace(/\s/g, "")}`}
-              className="flex gap-3 opacity-80 transition hover:opacity-100"
-            >
-              <Phone className="h-4 w-4 shrink-0" aria-hidden />
-              {contact.phone}
-            </a>
-          ) : null}
-          {contact.email ? (
-            <p className="flex gap-3 opacity-80">
-              <Mail className="h-4 w-4 shrink-0" aria-hidden />
-              <Editable text={contact.email} />
-            </p>
-          ) : null}
-          {contact.whatsapp ? (
-            <a
-              href={`https://wa.me/${contact.whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-flex items-center gap-2 self-start font-semibold underline decoration-primary-foreground/30 decoration-2 underline-offset-4 transition hover:decoration-brand"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden />
-              Chat on WhatsApp
-            </a>
-          ) : null}
+          <span className="eyebrow !text-primary-foreground/50">Visit & Call</span>
+          <p className="flex gap-3 opacity-80">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+            {contact.address}
+          </p>
+          <a
+            href={`tel:${contact.phone.replace(/\s/g, "")}`}
+            className="flex gap-3 opacity-80 hover:opacity-100"
+          >
+            <Phone className="h-4 w-4 shrink-0" />
+            {contact.phone}
+          </a>
+          <p className="flex gap-3 opacity-80">
+            <Mail className="h-4 w-4 shrink-0" />
+            <Editable text={contact.email} />
+          </p>
+          <a
+            href={`https://wa.me/${contact.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-flex items-center gap-2 self-start font-semibold underline decoration-primary-foreground/30 decoration-2 underline-offset-4 hover:decoration-brand"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Chat on WhatsApp
+          </a>
         </div>
       </div>
-
-      {/* Copyright + developer credit */}
       <div className="border-t border-primary-foreground/10">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/55 sm:flex-row">
-          <span>
-            © {year} {settings.siteName}. All rights reserved.
-          </span>
-          <span className="text-white/45">
-            <a
-              href="mailto:itisgauranshaggarwal@gmail.com"
-              className="underline-offset-4 transition hover:text-white hover:underline"
-            >
-              Made by Gauransh Aggarwal
-            </a>
-          </span>
+        <div className="container-x flex flex-col justify-between gap-2 py-6 text-xs opacity-50 sm:flex-row">
+          <span>© {new Date().getFullYear()} V2 Classes, Hisar. All rights reserved.</span>
+          <span>Est. 2000 · Sector 13, Hisar, Haryana</span>
+          <span>Made by Gauransh Aggarwal</span>
         </div>
       </div>
     </footer>

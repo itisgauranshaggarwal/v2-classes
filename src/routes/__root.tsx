@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "V2 Classes is a mathematics coaching institute in Sector 13, Hisar, Haryana, guiding students since 2000.",
+          "V2 Classes is an educational institute in Sector 13, Hisar, Haryana, guiding students in mathematics and science since 2000.",
       },
       { name: "author", content: "V2 Classes" },
       { property: "og:site_name", content: "V2 Classes" },
