@@ -129,7 +129,7 @@ function Home() {
 
       <InstitutesStrip />
       <GalleryStrip className="bg-band-warm py-16 md:py-20" />
-      <ReviewBook title={home.testimonialsTitle} reviews={home.testimonials} />
+      <ReviewBook reviews={home.testimonials} />
       <ContactNow />
     </>
   );

@@ -11,7 +11,7 @@ const RATING = 5;
  * a five-star rating; opening reveals one review page at a time. Left/right
  * page halves navigate without extra buttons.
  */
-export function ReviewBook({ title, reviews }: { title: string; reviews: Testimonial[] }) {
+export function ReviewBook({ reviews }: { reviews: Testimonial[] }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const count = reviews.length;
@@ -69,7 +69,7 @@ export function ReviewBook({ title, reviews }: { title: string; reviews: Testimo
               <div className="absolute inset-0 rounded-[3px] bg-[radial-gradient(80%_60%_at_20%_0%,rgba(255,255,255,0.18),transparent_60%)]" />
               <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
                 <p className="eyebrow text-brand-soft">Trusted by parents</p>
-                <h3 className="display-lg mt-2 text-white">{title}</h3>
+                <h3 className="display-lg mt-2 text-white">Reviews</h3>
                 <div
                   className="mt-3 flex items-center justify-center gap-1"
                   aria-label={`${RATING} out of 5 stars`}
