@@ -20,7 +20,7 @@ export function MeetVarun() {
   const { home, about } = content.site;
   const v = about.varun;
 
-  const photo = v.photo.trim() || home.heroPhoto;
+  const photo = v.photo.trim();
   const qualifications = lines(v.qualifications);
   const badges = lines(v.badges);
   const accordions = v.accordions.filter((a) => a.title.trim());
@@ -29,41 +29,112 @@ export function MeetVarun() {
     <section className="bg-background py-20 md:py-28">
       <div className="container-x grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <Reveal variant="scale" className="order-1">
-          <div className="relative mx-auto w-full max-w-[20rem] sm:max-w-[22rem]">
+          <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem] lg:max-w-[21rem] xl:max-w-[25rem]">
+            {/* Warm halo behind the circular backdrop. */}
             <div
               aria-hidden
-              className="absolute inset-x-5 top-12 bottom-1 rounded-t-[999px] bg-gradient-to-b from-brand-soft via-brand/12 to-brand/30 ring-1 ring-brand/25"
+              className="absolute left-1/2 top-1/2 z-0 h-[82%] w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-soft/70 blur-3xl"
             />
+
+            {/* Thin offset ring that peeks around the circular backdrop. */}
             <div
               aria-hidden
-              className="absolute -left-4 top-1/2 h-20 w-20 -translate-y-1/2 rounded-full border border-brand/35"
+              className="absolute left-1/2 top-[6%] z-0 h-[82%] w-[96%] -translate-x-1/2 rounded-full border border-brand/15"
             />
+
+            {/*
+              Circular teal backdrop. The portrait is a sibling, not a child,
+              so the cutout can break out of the circle on every side.
+            */}
             <div
-              className={
-                v.cutout
-                  ? "relative aspect-[3/4] overflow-visible"
-                  : "relative aspect-[3/4] overflow-hidden rounded-t-[999px] ring-4 ring-white/80 shadow-[0_36px_60px_-32px_oklch(0.205_0_0/0.55)]"
-              }
+              aria-hidden
+              className="absolute left-1/2 top-[8%] z-[1] h-[78%] w-[92%] -translate-x-1/2 overflow-hidden rounded-full shadow-[0_38px_70px_-34px_rgba(4,37,34,0.75)] ring-1 ring-white/15"
+              style={{
+                background:
+                  "radial-gradient(120% 120% at 32% 18%, #2f8379 0%, #17655d 36%, #0b4a44 66%, #06312e 100%)",
+              }}
             >
-              {photo ? (
-                <img
-                  src={photo}
-                  alt={v.heading || "Varun Sir"}
-                  loading="lazy"
-                  className={
-                    v.cutout
-                      ? "absolute bottom-0 left-1/2 h-[114%] w-[114%] -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_36px_rgba(0,0,0,0.35)]"
-                      : "h-full w-full object-cover object-top drop-shadow-[0_24px_32px_rgba(0,0,0,0.28)]"
-                  }
-                />
-              ) : (
-                <div className="grid h-full w-full place-items-center bg-brand-soft font-display text-6xl font-extrabold text-brand">
-                  V2
-                </div>
-              )}
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(70% 55% at 28% 16%, rgba(255,255,255,0.22), transparent 62%)",
+                }}
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+              <div className="absolute -left-14 -top-14 h-48 w-48 rounded-full border border-white/10" />
             </div>
+
+            {/* Offset accent ring on the left. */}
+            <div
+              aria-hidden
+              className="absolute -left-3 top-[44%] z-0 h-16 w-16 rounded-full border border-brand/25 sm:h-20 sm:w-20"
+            />
+
+            {/* Portrait stage. The image is intentionally outside the circular frame. */}
+            <div className="relative z-10 aspect-[4/5] w-full">
+              {/* Soft floor shadow under the cutout. */}
+              <div
+                aria-hidden
+                className="absolute bottom-[2%] left-1/2 z-[2] h-8 w-[62%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(3,35,32,0.45),transparent_72%)] blur-md"
+              />
+
+              {/*
+                Temporary silhouette until a transparent portrait is added
+                from the admin. It uses the same oversized placement as the
+                real image so the pop-out composition is visible immediately.
+              */}
+              {!photo ? (
+                <svg
+                  aria-hidden
+                  viewBox="0 0 100 125"
+                  preserveAspectRatio="xMidYMax meet"
+                  className="absolute bottom-0 left-1/2 z-10 h-[112%] w-[112%] -translate-x-1/2 drop-shadow-[0_24px_24px_rgba(3,35,32,0.25)]"
+                >
+                  <defs>
+                    <linearGradient id="portrait-placeholder" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0b4a44" stopOpacity="0.3" />
+                      <stop offset="100%" stopColor="#06312e" stopOpacity="0.12" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="50" cy="36" r="23" fill="url(#portrait-placeholder)" />
+                  <path
+                    d="M40 55h20v24c0 7-4 11-10 11s-10-4-10-11Z"
+                    fill="url(#portrait-placeholder)"
+                  />
+                  <path
+                    d="M4 125c0-29 19-48 46-48s46 19 46 48Z"
+                    fill="url(#portrait-placeholder)"
+                  />
+                </svg>
+              ) : null}
+
+              <img
+                src={photo || undefined}
+                alt={v.heading || "Varun Sir"}
+                aria-hidden={photo ? undefined : true}
+                loading="lazy"
+                className={`absolute bottom-0 left-1/2 z-10 h-[112%] w-[112%] max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_28px_rgba(3,35,32,0.35)] ${
+                  photo ? "" : "opacity-0"
+                }`}
+              />
+
+              {/* Blend the bottom of the cutout into the section. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[14%] bg-gradient-to-t from-background via-background/70 to-transparent"
+              />
+            </div>
+
+            {/* Small brand accent sitting on the circle. */}
+            <div
+              aria-hidden
+              className="absolute right-[6%] top-[9%] z-30 h-2.5 w-2.5 rounded-full bg-brand ring-4 ring-background/80"
+            />
+
             {badges[0] ? (
-              <div className="absolute -right-2 bottom-6 max-w-[60%] rounded-[2px] bg-ink px-4 py-2.5 text-center text-xs font-semibold text-white shadow-lg">
+              <div className="absolute -right-2 bottom-6 z-30 max-w-[60%] rounded-[2px] bg-ink px-4 py-2.5 text-center text-xs font-semibold text-white shadow-lg">
                 {badges[0]}
               </div>
             ) : null}
