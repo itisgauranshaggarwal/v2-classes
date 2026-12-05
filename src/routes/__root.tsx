@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+﻿import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -80,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "V2 Classes — Coaching Institute in Hisar" },
+      { title: "V2 Classes â€” Coaching Institute in Hisar" },
       {
         name: "description",
         content:
-          "V2 Classes is an educational institute in Sector 13, Hisar, Haryana, guiding students in mathematics and science since 2000.",
+          "V2 Classes is a mathematics coaching institute in Sector 13, Hisar, Haryana, guiding students since 2000.",
       },
       { name: "author", content: "V2 Classes" },
       { property: "og:site_name", content: "V2 Classes" },

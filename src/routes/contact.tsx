@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -20,7 +20,7 @@ import {
 
 const title = "Contact V2 Classes Hisar | Address, Phone & Enquiry";
 const description =
-  "Contact V2 Classes in Sector 13, Hisar. Call, WhatsApp, visit the institute, or send an enquiry for maths and science coaching.";
+  "Contact V2 Classes in Sector 13, Hisar. Call, WhatsApp, visit the institute, or send an enquiry for mathematics coaching.";
 
 const contactSchema = {
   "@context": "https://schema.org",
@@ -225,7 +225,7 @@ function Contact() {
                 <CheckCircle2 className="mx-auto h-12 w-12 text-brand" />
                 <h2 className="mt-4 text-3xl font-extrabold">Thank you!</h2>
                 <p className="mt-2 text-muted-foreground">
-                  Your enquiry has been sent. We’ll get back to you soon.
+                  Your enquiry has been sent. Weâ€™ll get back to you soon.
                 </p>
                 <div>
                   <button onClick={() => setState("idle")} className="btn-ghost mt-6">
@@ -251,7 +251,7 @@ function Contact() {
                 {state === "sending" ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Sending…
+                    Sendingâ€¦
                   </>
                 ) : (
                   "Send enquiry"

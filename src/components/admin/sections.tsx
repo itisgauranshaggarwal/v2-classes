@@ -1,4 +1,4 @@
-import {
+﻿import {
   Copy,
   ExternalLink,
   Inbox,
@@ -90,11 +90,11 @@ export function Overview({ go }: { go: (s: string) => void }) {
       <div className="rounded-xl border border-border bg-card p-6">
         <h3 className="font-bold">Content checklist</h3>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-          <li>• Replace sample alumni entries with real achievements.</li>
-          <li>• Add Varun Sir's quote and the About Us story paragraphs.</li>
-          <li>• Add photos for Sunny Sir and Vikas Sir.</li>
-          <li>• Upload the real walkthrough video.</li>
-          <li>• Add the institute email, office hours and social links.</li>
+          <li>â€¢ Replace sample alumni entries with real achievements.</li>
+          <li>â€¢ Add Varun Sir's quote and the About Us story paragraphs.</li>
+          <li>â€¢ Add photos for Sunny Sir and Vikas Sir.</li>
+          <li>â€¢ Upload the real walkthrough video.</li>
+          <li>â€¢ Add the institute email, office hours and social links.</li>
         </ul>
       </div>
     </div>
@@ -236,7 +236,7 @@ export function AlumniManager() {
           render: (a) => (
             <Toggle
               label="Featured"
-              checked={a.featured}
+              checked={Boolean(a.featured)}
               onChange={(f) => save({ ...a, featured: f })}
             />
           ),
@@ -267,9 +267,10 @@ export function TimelineManager() {
       addLabel="Add milestone"
       create={() => ({
         id: uid(),
-        year: "",
+        year: new Date().getFullYear(),
         title: "",
         description: "",
+        photo: "",
         isPlaceholder: false,
         status: "draft",
       })}
@@ -420,8 +421,9 @@ export function GalleryManager() {
         [...files].map(async (f) => ({
           id: uid(),
           name: f.name,
+          type: "image" as const,
           url: await uploadMediaFile(f),
-          addedAt: new Date().toISOString().slice(0, 10),
+          createdAt: new Date().toISOString(),
         })),
       );
       update((s) => ({ ...s, media: [...items, ...s.media] }));

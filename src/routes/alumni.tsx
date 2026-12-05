@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/lib/content/store";
 import { filterAchievements } from "@/lib/content/alumni";
 import { PageHero } from "@/components/site/PageHero";
@@ -24,13 +24,6 @@ const coursesSchema = [
     "@type": "Course",
     name: "Mathematics Coaching",
     description: "Mathematics coaching and concept-building at V2 Classes in Hisar.",
-    provider: { "@id": `${siteUrl}/#organization` },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: "Science Coaching",
-    description: "Science coaching and academic guidance at V2 Classes in Hisar.",
     provider: { "@id": `${siteUrl}/#organization` },
   },
 ];
