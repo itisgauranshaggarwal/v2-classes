@@ -135,6 +135,18 @@ export function AboutEditor() {
   return (
     <div className="space-y-6">
       <ObjectEditor value={rest} fields={fields} onSave={(r) => set({ ...r, values })} />
+      <ObjectEditor
+        value={v.varun}
+        fields={[
+          { key: "eyebrow", label: "Meet Varun block eyebrow" },
+          { key: "heading", label: "Meet Varun heading", wide: true },
+          { key: "intro", label: "Meet Varun intro", type: "textarea" },
+          { key: "photo", label: "Varun Sir photo (transparent PNG recommended)", type: "image" },
+          { key: "qualifications", label: "Qualifications", type: "textarea" },
+          { key: "badges", label: "Badges", type: "textarea" },
+        ]}
+        onSave={(varun) => set({ ...v, varun })}
+      />
     </div>
   );
 }
@@ -381,7 +393,7 @@ export function SettingsEditor() {
         fields={[
           { key: "siteName", label: "Site name" },
           { key: "tagline", label: "Tagline" },
-          { key: "footerText", label: "Footer description", type: "textarea" },
+          { key: "footerBlurb", label: "Footer description", type: "textarea" },
           {
             key: "marqueeSpeed",
             label: "Alumni marquee duration (seconds)",

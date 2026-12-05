@@ -28,10 +28,15 @@ export function ObjectEditor<T extends Record<string, unknown>>({
           Discard
         </button>
         <button
+          type="button"
           disabled={!dirty}
-          onClick={() => {
-            onSave(draft);
-            toast.success("Changes saved");
+          onClick={async () => {
+            try {
+              await onSave(draft);
+              toast.success("Changes saved");
+            } catch {
+              // The content store already reports and rolls back save failures.
+            }
           }}
           className="btn-brand !py-2 !text-sm disabled:opacity-40"
         >

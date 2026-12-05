@@ -4,6 +4,7 @@
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -14,6 +15,9 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 function toAppError(e: unknown) {
   if (e instanceof Error) return e;
+  if (typeof e === "object" && e !== null && "message" in e) {
+    return new Error(String((e as { message: unknown }).message));
+  }
   return new Error(typeof e === "string" ? e : "Something went wrong");
 }
 
@@ -27,7 +31,7 @@ type Ctx = {
 
 const ContentContext = createContext<Ctx | null>(null);
 const LEGACY_STORAGE_KEY = "v2-content-v1";
-const BUCKET = "v2-media";
+const BUCKET = "media";
 
 type Row = Record<string, unknown>;
 
@@ -41,7 +45,7 @@ function mapFaculty(r: Row): ContentState["faculty"][number] {
     shortBio: (r["short_bio"] as string) ?? "",
     longBio: (r["long_bio"] as string) ?? "",
     photo: (r["photo"] as string) ?? "",
-    order: Number(r["display_order"] ?? 0),
+    order: Number(r["sort_order"] ?? r["display_order"] ?? 0),
     status: (r["status"] as "published" | "draft") ?? "published",
   };
 }
@@ -57,6 +61,7 @@ function mapAchievement(r: Row): ContentState["achievements"][number] {
     photo: (r["photo"] as string) ?? "",
     status: (r["status"] as "published" | "draft") ?? "published",
     isSample: Boolean(r["is_sample"]),
+    featured: Boolean(r["featured"]),
   };
 }
 function mapTimeline(r: Row): ContentState["timeline"][number] {
@@ -70,11 +75,13 @@ function mapTimeline(r: Row): ContentState["timeline"][number] {
   };
 }
 function mapMedia(r: Row): ContentState["media"][number] {
+  const url = (r["url"] as string) ?? "";
   return {
     id: r["id"] as string,
     name: (r["name"] as string) ?? "",
-    type: (r["type"] as "image" | "video") ?? "image",
-    url: (r["url"] as string) ?? "",
+    type:
+      (r["type"] as "image" | "video") ?? (/\.(mp4|webm|mov)(\?|$)/i.test(url) ? "video" : "image"),
+    url,
     createdAt: (r["created_at"] as string) ?? new Date().toISOString(),
   };
 }
@@ -95,25 +102,52 @@ function emptySite(): ContentState["site"] {
 }
 
 function mapSite(
-  rows: Row[] | null,
+  row: Row | null | undefined,
 ): Pick<
   ContentState["site"],
   "home" | "about" | "contact" | "social" | "settings" | "walkthrough"
 > {
   const base = emptySite();
-  const map = new Map((rows ?? []).map((r) => [r["key"] as string, (r["data"] as object) ?? {}]));
+  const stored = isObject(row) ? row : {};
+  const settings = mergeDeep(base.settings, stored["settings"]);
+
+  // Older rows stored the footer copy under `footerText`; keep it visible
+  // until the next save writes the current `footerBlurb` key.
+  const rawSettings = isObject(stored["settings"]) ? stored["settings"] : {};
+  if (rawSettings["footerBlurb"] === undefined && typeof rawSettings["footerText"] === "string") {
+    settings.footerBlurb = rawSettings["footerText"];
+  }
+
   return {
-    home: { ...base.home, ...(map.get("home") as object) },
-    about: { ...base.about, ...(map.get("about") as object) },
-    contact: { ...base.contact, ...(map.get("contact") as object) },
-    social: { ...base.social, ...(map.get("social") as object) },
-    settings: { ...base.settings, ...(map.get("settings") as object) },
-    walkthrough: { ...base.walkthrough, ...(map.get("walkthrough") as object) },
+    home: mergeDeep(base.home, stored["home"]),
+    about: mergeDeep(base.about, stored["about"]),
+    contact: mergeDeep(base.contact, stored["contact"]),
+    social: mergeDeep(base.social, stored["social"]),
+    settings,
+    walkthrough: mergeDeep(base.walkthrough, stored["walkthrough"]),
   };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Deep-merges stored content over defaults so new nested keys survive old data. */
+function mergeDeep<T>(base: T, stored: unknown): T {
+  if (!isObject(base) || !isObject(stored)) {
+    return (stored === undefined ? base : stored) as T;
+  }
+  const out: Record<string, unknown> = { ...base };
+  for (const key of Object.keys(base)) {
+    const baseValue = base[key];
+    const storedValue = stored[key];
+    if (storedValue === undefined) continue;
+    out[key] =
+      isObject(baseValue) && isObject(storedValue)
+        ? mergeDeep(baseValue, storedValue)
+        : storedValue;
+  }
+  return out as T;
 }
 
 /** Deep-merges stored content over defaults so new keys survive old caches. */
@@ -122,13 +156,8 @@ function mergeSite(stored: unknown): ContentState["site"] {
   if (!isObject(stored)) return base;
   const out = base as unknown as Record<string, unknown>;
   for (const key of Object.keys(base) as Array<keyof ContentState["site"]>) {
-    const defVal = base[key];
     const storedVal = stored[key];
-    if (isObject(defVal) && isObject(storedVal)) {
-      out[key] = { ...defVal, ...storedVal };
-    } else if (storedVal !== undefined) {
-      out[key] = storedVal;
-    }
+    if (storedVal !== undefined) out[key] = mergeDeep(base[key], storedVal);
   }
   return out as unknown as ContentState["site"];
 }
@@ -171,16 +200,20 @@ function saveLocal(s: ContentState) {
 async function loadSupabase(): Promise<ContentState> {
   const supabase = getSupabaseBrowserClient();
   const [siteRes, facRes, achRes, tlRes, mediaRes, enqRes] = await Promise.all([
-    supabase.from("site_content").select("key,data"),
-    supabase.from("faculty").select("*").order("display_order", { ascending: true }),
-    supabase.from("achievements").select("*").order("year", { ascending: false }),
-    supabase.from("timeline").select("*").order("year", { ascending: true }),
+    supabase
+      .from("site_content")
+      .select("id,home,about,walkthrough,contact,social,settings")
+      .eq("id", "default")
+      .maybeSingle(),
+    supabase.from("faculty").select("*").order("sort_order", { ascending: true }),
+    supabase.from("achievements").select("*").order("created_at", { ascending: false }),
+    supabase.from("timeline").select("*").order("sort_order", { ascending: true }),
     supabase.from("media").select("*").order("created_at", { ascending: false }),
     supabase.from("enquiries").select("*").order("created_at", { ascending: false }),
   ]);
 
   // If site_content is missing (migrations not applied), fall back gracefully.
-  const site = siteRes.error ? defaultContent.site : mapSite(siteRes.data as Row[]);
+  const site = siteRes.error ? defaultContent.site : mapSite(siteRes.data as Row | null);
 
   return {
     site,
@@ -233,15 +266,22 @@ async function ensureMediaUrl(item: ContentState["media"][number]) {
 async function persistDiff(prev: ContentState, next: ContentState) {
   const supabase = getSupabaseBrowserClient();
 
-  // Site content rows
-  const siteKeys = ["home", "about", "contact", "settings", "walkthrough"] as const;
-  for (const key of siteKeys) {
-    if (JSON.stringify(prev.site[key]) !== JSON.stringify(next.site[key])) {
-      const { error } = await supabase
-        .from("site_content")
-        .upsert({ key, data: next.site[key] }, { onConflict: "key" });
-      if (error) throw error;
-    }
+  // Site content is stored as one row with a JSONB column per section.
+  const siteKeys = ["home", "about", "contact", "settings", "walkthrough", "social"] as const;
+  if (siteKeys.some((key) => JSON.stringify(prev.site[key]) !== JSON.stringify(next.site[key]))) {
+    const { error } = await supabase.from("site_content").upsert(
+      {
+        id: "default",
+        home: next.site.home,
+        about: next.site.about,
+        walkthrough: next.site.walkthrough,
+        contact: next.site.contact,
+        social: next.site.social,
+        settings: next.site.settings,
+      },
+      { onConflict: "id" },
+    );
+    if (error) throw error;
   }
 
   // Faculty
@@ -260,7 +300,7 @@ async function persistDiff(prev: ContentState, next: ContentState) {
         short_bio: f.shortBio,
         long_bio: f.longBio,
         photo: f.photo,
-        display_order: f.order,
+        sort_order: f.order,
         status: f.status,
       }));
       const { error } = await supabase.from("faculty").upsert(rows, { onConflict: "id" });
@@ -282,11 +322,9 @@ async function persistDiff(prev: ContentState, next: ContentState) {
         exam: a.exam,
         achievement: a.achievement,
         extra_field: a.extraField,
-        year: a.year,
-        category: a.category,
         photo: a.photo,
         status: a.status,
-        is_sample: a.isSample ?? false,
+        featured: a.featured ?? false,
       }));
       const { error } = await supabase.from("achievements").upsert(rows, { onConflict: "id" });
       if (error) throw error;
@@ -306,7 +344,7 @@ async function persistDiff(prev: ContentState, next: ContentState) {
         year: t.year,
         title: t.title,
         description: t.description,
-        photo: t.photo,
+        is_placeholder: t.isPlaceholder ?? false,
         status: t.status,
       }));
       const { error } = await supabase.from("timeline").upsert(rows, { onConflict: "id" });
@@ -338,7 +376,6 @@ async function persistDiff(prev: ContentState, next: ContentState) {
         rows.push({
           id: m.id,
           name: m.name,
-          type: m.type,
           url: await ensureMediaUrl(m),
           created_at: m.createdAt,
         });
@@ -375,6 +412,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<ContentState>(defaultContent);
   const [ready, setReady] = useState(false);
   const source: "local" | "supabase" = hasSupabaseEnv() ? "supabase" : "local";
+  const contentRef = useRef<ContentState>(defaultContent);
 
   useEffect(() => {
     let cancelled = false;
@@ -382,13 +420,17 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       try {
         const loaded = source === "supabase" ? await loadSupabase() : loadLocal();
         if (!cancelled) {
+          contentRef.current = loaded;
           setContent(loaded);
           setReady(true);
         }
       } catch (e) {
         console.error(e);
         if (!cancelled) {
-          if (source === "local") setContent(loadLocal());
+          if (source === "local") {
+            contentRef.current = loadLocal();
+            setContent(contentRef.current);
+          }
           toast.error("Could not load the latest content.");
           setReady(true);
         }
@@ -401,20 +443,18 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const update = useCallback(
     async (fn: (prev: ContentState) => ContentState) => {
-      let previous!: ContentState;
-      let next!: ContentState;
-      // Compute next from the latest committed state to avoid lost updates.
-      setContent((prev) => {
-        previous = prev;
-        next = fn(prev);
-        return next;
-      });
+      const previous = contentRef.current;
+      const next = fn(previous);
+      contentRef.current = next;
+      setContent(next);
       try {
         if (source === "supabase") await persistDiff(previous, next);
         else saveLocal(next);
       } catch (e) {
-        console.error(e);
-        setContent(previous);
+        if (contentRef.current === next) {
+          contentRef.current = previous;
+          setContent(previous);
+        }
         const err = toAppError(e);
         toast.error(err.message);
         throw err;
@@ -424,6 +464,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   );
 
   const reset = useCallback(() => {
+    contentRef.current = defaultContent;
     setContent(defaultContent);
     if (source === "local") {
       try {

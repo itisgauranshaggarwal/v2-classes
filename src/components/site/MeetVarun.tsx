@@ -48,10 +48,10 @@ export function MeetVarun() {
             */}
             <div
               aria-hidden
-              className="absolute left-1/2 top-[8%] z-[1] h-[78%] w-[92%] -translate-x-1/2 overflow-hidden rounded-full shadow-[0_38px_70px_-34px_rgba(4,37,34,0.75)] ring-1 ring-white/15"
+              className="absolute left-1/2 top-[8%] z-[1] h-[78%] w-[92%] -translate-x-1/2 overflow-hidden rounded-full shadow-[0_38px_70px_-34px_rgba(74,17,19,0.7)] ring-1 ring-white/15"
               style={{
                 background:
-                  "radial-gradient(120% 120% at 32% 18%, #2f8379 0%, #17655d 36%, #0b4a44 66%, #06312e 100%)",
+                  "radial-gradient(120% 120% at 32% 18%, #c4484a 0%, #a52b2d 36%, #7a1f21 66%, #4a1113 100%)",
               }}
             >
               <div
@@ -77,7 +77,7 @@ export function MeetVarun() {
               {/* Soft floor shadow under the cutout. */}
               <div
                 aria-hidden
-                className="absolute bottom-[2%] left-1/2 z-[2] h-8 w-[62%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(3,35,32,0.45),transparent_72%)] blur-md"
+                className="absolute bottom-[2%] left-1/2 z-[2] h-8 w-[62%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(74,17,19,0.35),transparent_72%)] blur-md"
               />
 
               {/*
@@ -90,12 +90,12 @@ export function MeetVarun() {
                   aria-hidden
                   viewBox="0 0 100 125"
                   preserveAspectRatio="xMidYMax meet"
-                  className="absolute bottom-0 left-1/2 z-10 h-[112%] w-[112%] -translate-x-1/2 drop-shadow-[0_24px_24px_rgba(3,35,32,0.25)]"
+                  className="absolute bottom-0 left-1/2 z-10 h-[112%] w-[112%] -translate-x-1/2 drop-shadow-[0_24px_24px_rgba(74,17,19,0.22)]"
                 >
                   <defs>
                     <linearGradient id="portrait-placeholder" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#0b4a44" stopOpacity="0.3" />
-                      <stop offset="100%" stopColor="#06312e" stopOpacity="0.12" />
+                      <stop offset="0%" stopColor="#a52b2d" stopOpacity="0.26" />
+                      <stop offset="100%" stopColor="#7a1f21" stopOpacity="0.12" />
                     </linearGradient>
                   </defs>
                   <circle cx="50" cy="36" r="23" fill="url(#portrait-placeholder)" />
@@ -115,7 +115,7 @@ export function MeetVarun() {
                 alt={v.heading || "Varun Sir"}
                 aria-hidden={photo ? undefined : true}
                 loading="lazy"
-                className={`absolute bottom-0 left-1/2 z-10 h-[112%] w-[112%] max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_28px_rgba(3,35,32,0.35)] ${
+                className={`absolute bottom-0 left-1/2 z-10 h-[112%] w-[112%] max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_28px_rgba(74,17,19,0.28)] ${
                   photo ? "" : "opacity-0"
                 }`}
               />
