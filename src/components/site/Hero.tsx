@@ -18,7 +18,7 @@ export function Hero() {
   const background = home.heroBackground.trim() || home.heroPhoto || media[0]?.url || "";
 
   return (
-    <section className="relative isolate flex min-h-[84svh] items-center overflow-hidden bg-ink pt-36 pb-20 md:min-h-[88svh] md:pt-40">
+    <section className="relative isolate flex min-h-[84svh] items-center overflow-hidden bg-ink pt-36 pb-32 md:min-h-[88svh] md:pt-40 md:pb-36">
       {background ? (
         <img
           src={background}

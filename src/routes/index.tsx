@@ -45,19 +45,27 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { content } = useContent();
-  const { about } = content.site;
+  const { about, home } = content.site;
   const faculty = content.faculty
     .filter((f) => f.status === "published")
     .sort((a, b) => a.order - b.order);
 
   return (
     <>
-      <Hero />
+      <div className="relative">
+        <Hero />
+        {home.stats.length > 0 ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 translate-y-[33%] sm:translate-y-[18%] md:translate-y-0">
+            <div className="container-x pointer-events-auto">
+              <StatsBar />
+            </div>
+          </div>
+        ) : null}
+      </div>
       <MeetVarun />
 
       <div className="bg-band-cool">
-        <StatsBar />
-        <GalleryStrip className="pb-16 md:pb-20" />
+        <GalleryStrip className="py-16 md:py-20" />
       </div>
 
       <Walkthrough />

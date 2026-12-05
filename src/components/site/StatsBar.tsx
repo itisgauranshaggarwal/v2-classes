@@ -50,7 +50,11 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-/** "Real Numbers" impact bar — every value is edited from the admin panel. */
+/**
+ * "Real Numbers" impact boxes. The homepage places this strip on the
+ * hero/next-section boundary, so the four equal boxes sit on the dividing
+ * line (2×2 on phones, 4 across from small tablets up).
+ */
 export function StatsBar() {
   const { content } = useContent();
   const { statsTitle, stats } = content.site.home;
@@ -58,29 +62,27 @@ export function StatsBar() {
   if (stats.length === 0) return null;
 
   return (
-    <section className="bg-band-cool py-16 md:py-24">
-      <div className="container-x">
-        <Reveal className="text-center">
-          <h2 className="display-lg">
-            <Editable text={statsTitle} />
-          </h2>
-        </Reveal>
+    <div aria-label="V2 Classes in numbers">
+      <h2 className="sr-only">
+        <Editable text={statsTitle} />
+      </h2>
 
-        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-border bg-border md:grid-cols-4">
-          {stats.map((stat, i) => (
-            <Reveal
-              key={stat.id}
-              delay={i * 90}
-              className="bg-band-white px-5 py-8 text-center md:px-6 md:py-11"
-            >
-              <div className="font-display text-4xl font-extrabold tracking-tight text-brand md:text-5xl">
-                <Counter value={Number(stat.value) || 0} suffix={stat.suffix} />
-              </div>
-              <p className="mt-2.5 text-sm font-medium text-muted-foreground">{stat.label}</p>
-            </Reveal>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 md:gap-4">
+        {stats.map((stat, i) => (
+          <Reveal
+            key={stat.id}
+            delay={i * 80}
+            className="rounded-[3px] border border-border/80 bg-background px-2.5 py-4 text-center shadow-[0_20px_45px_-28px_rgba(0,0,0,0.55)] sm:px-3 sm:py-5 md:px-5 md:py-6"
+          >
+            <div className="font-display text-2xl font-extrabold tracking-tight text-brand sm:text-3xl md:text-4xl lg:text-5xl">
+              <Counter value={Number(stat.value) || 0} suffix={stat.suffix} />
+            </div>
+            <p className="mt-1.5 text-[11px] font-medium leading-tight text-muted-foreground sm:mt-2 sm:text-xs md:text-sm">
+              {stat.label}
+            </p>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }
