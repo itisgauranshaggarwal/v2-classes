@@ -11,7 +11,7 @@ import { MeetVarun } from "@/components/site/MeetVarun";
 import { MomentsSlideshow } from "@/components/site/MomentsSlideshow";
 import { Reveal } from "@/components/site/Reveal";
 import { StatsBar } from "@/components/site/StatsBar";
-import { Testimonials } from "@/components/site/Testimonials";
+import { ReviewBook } from "@/components/site/ReviewBook";
 import { Walkthrough } from "@/components/site/Walkthrough";
 import {
   absoluteUrl,
@@ -69,7 +69,6 @@ function Home() {
       </div>
 
       <Walkthrough />
-      <MomentsSlideshow />
 
       <section aria-labelledby="about-title" className="bg-band-cool py-20 md:py-28">
         <div className="container-x grid gap-16 lg:grid-cols-[1.1fr_1fr]">
@@ -111,6 +110,8 @@ function Home() {
         </div>
       </section>
 
+      <MomentsSlideshow />
+
       <section aria-labelledby="alumni-title" className="bg-background pt-20 pb-4 md:pt-28">
         <div className="container-x mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -128,7 +129,7 @@ function Home() {
 
       <InstitutesStrip />
       <GalleryStrip className="bg-band-warm py-16 md:py-20" />
-      <Testimonials />
+      <ReviewBook title={home.testimonialsTitle} reviews={home.testimonials} />
       <ContactNow />
     </>
   );

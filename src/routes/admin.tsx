@@ -3,6 +3,7 @@ import {
   BookOpen,
   Cog,
   Film,
+  HelpCircle,
   Home,
   ImageIcon,
   Inbox,
@@ -12,7 +13,9 @@ import {
   Phone,
   Share2,
   ShieldAlert,
+  Star,
   Trophy,
+  User,
   Users,
   ExternalLink,
 } from "lucide-react";
@@ -68,6 +71,24 @@ const SECTIONS = [
     label: "About Us",
     Icon: BookOpen,
     desc: "Story paragraphs shown on the About Us page.",
+  },
+  {
+    id: "varun",
+    label: "Varun Sir",
+    Icon: User,
+    desc: "Meet Varun Sir questions and answers.",
+  },
+  {
+    id: "faq",
+    label: "FAQ",
+    Icon: HelpCircle,
+    desc: "Questions and answers.",
+  },
+  {
+    id: "reviews",
+    label: "Reviews",
+    Icon: Star,
+    desc: "Parent and student reviews in the booklet.",
   },
   {
     id: "walkthrough",
@@ -330,6 +351,9 @@ function Admin() {
           {section === "faculty" && <S.FacultyManager />}
           {section === "alumni" && <S.AlumniManager />}
           {section === "about" && <S.AboutEditor />}
+          {section === "varun" && <S.VarunManager />}
+          {section === "faq" && <S.FaqManager />}
+          {section === "reviews" && <S.ReviewsManager />}
           {section === "walkthrough" && <S.WalkthroughEditor />}
           {section === "contact" && <S.ContactEditor />}
           {section === "social" && <S.SocialEditor />}

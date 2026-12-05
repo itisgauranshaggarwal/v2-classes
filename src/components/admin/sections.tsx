@@ -1,13 +1,16 @@
 ﻿import {
   Copy,
   ExternalLink,
+  HelpCircle,
   Inbox,
   Mail,
   Phone,
   RotateCcw,
+  Star,
   Trash2,
   Trophy,
   Upload,
+  User,
   Users,
   X,
 } from "lucide-react";
@@ -24,6 +27,7 @@ import type {
 } from "@/lib/content/types";
 
 import { CollectionManager } from "./CollectionManager";
+import { ListEditor } from "./ListEditor";
 import { ObjectEditor } from "./ObjectEditor";
 import { StatusBadge, STATUS_OPTIONS, Toggle, FieldRow, type FieldSpec } from "./fields";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
@@ -148,6 +152,70 @@ export function AboutEditor() {
         onSave={(varun) => set({ ...v, varun })}
       />
     </div>
+  );
+}
+
+export function FaqManager() {
+  const [v, set] = useSite("about");
+  const faqs = v.faq;
+
+  return (
+    <ListEditor
+      title="FAQ"
+      description="Questions and answers shown on the About page."
+      items={faqs}
+      onChange={(items) => set({ ...v, faq: items })}
+      create={() => ({ id: uid(), question: "", answer: "" })}
+      fields={[
+        { key: "question", label: "Question" },
+        { key: "answer", label: "Answer", type: "textarea" },
+      ]}
+      addLabel="Add question"
+      emptyText="No questions yet."
+    />
+  );
+}
+
+export function VarunManager() {
+  const [v, set] = useSite("about");
+  const accordions = v.varun.accordions;
+
+  return (
+    <ListEditor
+      title="Varun Sir questions"
+      description="Questions and answers in the Meet Varun Sir section."
+      items={accordions}
+      onChange={(items) => set({ ...v, varun: { ...v.varun, accordions: items } })}
+      create={() => ({ id: uid(), title: "", body: "" })}
+      fields={[
+        { key: "title", label: "Question" },
+        { key: "body", label: "Answer", type: "textarea" },
+      ]}
+      addLabel="Add question"
+      emptyText="No questions yet."
+    />
+  );
+}
+
+export function ReviewsManager() {
+  const [v, set] = useSite("home");
+  const testimonials = v.testimonials;
+
+  return (
+    <ListEditor
+      title="Reviews"
+      description="Parent and student reviews shown in the booklet."
+      items={testimonials}
+      onChange={(items) => set({ ...v, testimonials: items })}
+      create={() => ({ id: uid(), name: "", role: "", quote: "" })}
+      fields={[
+        { key: "name", label: "Reviewer name" },
+        { key: "role", label: "Review type" },
+        { key: "quote", label: "Review", type: "textarea" },
+      ]}
+      addLabel="Add review"
+      emptyText="No reviews yet."
+    />
   );
 }
 
